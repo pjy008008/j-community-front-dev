@@ -25,6 +25,12 @@ const Auth = () => {
     });
   };
 
+  const handleSocialLogin = (provider: "google" | "github") => {
+    // 백엔드의 OAuth2 시작 엔드포인트로 리다이렉트
+    // Spring Security 기본 설정: /oauth2/authorization/{provider}
+    window.location.href = `http://localhost:8080/oauth2/authorization/${provider}`;
+  };
+
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="w-full max-w-md space-y-4">
@@ -114,12 +120,7 @@ const Auth = () => {
               type="button"
               variant="outline"
               className="w-full"
-              onClick={() =>
-                toast({
-                  title: "소셜 로그인",
-                  description: "소셜 로그인은 백엔드 연동 후 지원됩니다.",
-                })
-              }
+              onClick={() => handleSocialLogin("google")}
             >
               <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24">
                 <path
@@ -146,12 +147,7 @@ const Auth = () => {
               type="button"
               variant="outline"
               className="w-full"
-              onClick={() =>
-                toast({
-                  title: "소셜 로그인",
-                  description: "소셜 로그인은 백엔드 연동 후 지원됩니다.",
-                })
-              }
+              onClick={() => handleSocialLogin("github")}
             >
               <svg
                 className="w-5 h-5 mr-2"
